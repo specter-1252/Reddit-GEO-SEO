@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIBridge — SEO, GEO &amp; Reddit Strategy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#08050F;
+    --panel:#140F22;
+    --panel-raised:#1B1430;
+    --border:rgba(150,120,255,0.14);
+    --border-strong:rgba(150,120,255,0.30);
+    --violet:#8B5CF6;
+    --violet-deep:#6D28D9;
+    --violet-soft:#C4B5FD;
+    --cyan:#22D3EE;
+    --amber:#FBBF24;
+    --text-1:#F7F5FD;
+    --text-2:#BEB7D9;
+    --text-3:#79719B;
+    --grad-1:linear-gradient(135deg,#8B5CF6,#6D28D9);
+    --grad-2:linear-gradient(135deg,#22D3EE,#6D28D9);
+    --grad-3:linear-gradient(150deg,#A78BFA,#22D3EE);
+    --grad-4:linear-gradient(135deg,#6D28D9,#22D3EE);
+    --grad-5:linear-gradient(150deg,#8B5CF6,#22D3EE);
+    --grad-6:linear-gradient(135deg,#C4B5FD,#6D28D9);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg); color:var(--text-2);
+    font-family:'DM Sans',-apple-system,sans-serif; line-height:1.65; font-size:15.5px;
+    position:relative; overflow-x:hidden;
+  }
+  .orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:0.5;}
+  .orb-1{width:520px;height:520px;background:var(--violet-deep);top:-180px;left:-160px;animation:drift1 26s ease-in-out infinite alternate;}
+  .orb-2{width:460px;height:460px;background:var(--cyan);opacity:0.16;top:500px;right:-200px;animation:drift2 30s ease-in-out infinite alternate;}
+  .orb-3{width:380px;height:380px;background:var(--violet);opacity:0.14;bottom:200px;left:8%;animation:drift1 22s ease-in-out infinite alternate-reverse;}
+  @keyframes drift1{from{transform:translate(0,0);}to{transform:translate(40px,60px);}}
+  @keyframes drift2{from{transform:translate(0,0);}to{transform:translate(-50px,-40px);}}
+  @media (prefers-reduced-motion:reduce){.orb{animation:none;}}
+  .grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0.035;mix-blend-mode:overlay;}
+
+  .wrap{max-width:920px;margin:0 auto;padding:0 32px 110px;position:relative;z-index:2;}
+
+  .hero{
+    margin:0 -32px 56px; padding:56px 32px 0;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(139,92,246,0.35), transparent 55%),
+      radial-gradient(circle at 85% 0%, rgba(34,211,238,0.22), transparent 50%),
+      linear-gradient(180deg,#150F27 0%, var(--bg) 100%);
+    border-bottom:1px solid var(--border);
+  }
+  .hero-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:44px;}
+  .brandmark{display:flex;align-items:center;gap:10px;}
+  .brandmark svg{width:26px;height:26px;}
+  .brandmark span{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:var(--text-1);letter-spacing:0.01em;}
+  .doc-index{font-family:'Space Mono',monospace;font-size:11.5px;color:var(--text-3);border:1px solid var(--border-strong);padding:6px 12px;border-radius:100px;}
+  .doc-index b{color:var(--violet-soft);}
+
+  .channel-row{display:flex;gap:20px;align-items:flex-start;margin-bottom:36px;}
+  .avatar{
+    width:76px;height:76px;border-radius:20px;flex-shrink:0;background:var(--grad-2);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 0 1px rgba(255,255,255,0.08), 0 20px 40px -12px rgba(34,211,238,0.4);
+  }
+  .avatar svg{width:32px;height:32px;color:#fff;}
+  h1{font-family:'Space Grotesk',sans-serif;font-size:36px;font-weight:700;color:var(--text-1);line-height:1.14;letter-spacing:-0.01em;margin-bottom:10px;}
+  .subtitle{font-size:16px;color:var(--text-2);max-width:540px;}
+
+  .stat-strip{display:flex;border-top:1px solid var(--border);}
+  .stat{flex:1;padding:20px 4px 24px;border-right:1px solid var(--border);}
+  .stat:last-child{border-right:none;}
+  .stat-num{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:var(--text-1);}
+  .stat-label{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-3);margin-top:4px;}
+
+  section{margin-bottom:64px;}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:20px;}
+  .sec-num{font-family:'Space Mono',monospace;font-size:12.5px;font-weight:700;color:var(--cyan);min-width:26px;}
+  h2{font-family:'Space Grotesk',sans-serif;font-size:23px;font-weight:700;color:var(--text-1);letter-spacing:-0.01em;}
+  h3{font-family:'Space Grotesk',sans-serif;font-size:15.5px;font-weight:600;color:var(--text-1);margin:24px 0 10px;}
+  p{margin-bottom:14px;color:var(--text-2);}
+  p.lede{font-size:16.5px;color:var(--text-1);font-weight:500;}
+  strong,b{color:var(--text-1);font-weight:600;}
+  em{color:var(--violet-soft);font-style:normal;}
+  ul,ol{padding-left:20px;margin-bottom:14px;}
+  li{margin-bottom:9px;color:var(--text-2);}
+  li::marker{color:var(--violet);}
+
+  .callout{
+    background:linear-gradient(135deg, rgba(139,92,246,0.08), rgba(34,211,238,0.04));
+    border:1px solid var(--border-strong); border-radius:12px; padding:22px 24px; margin:18px 0; position:relative;
+  }
+  .callout::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--violet),var(--cyan));}
+  .callout .label{font-family:'Space Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--cyan);margin-bottom:8px;}
+  .callout p:last-child{margin-bottom:0;color:var(--text-1);}
+
+  /* FLYWHEEL */
+  .flywheel{margin:30px 0 10px;}
+  .fw-row{display:flex;align-items:stretch;gap:10px;}
+  .fw-node{
+    flex:1;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px 16px;
+    box-shadow:0 16px 34px -22px rgba(0,0,0,0.6); position:relative;
+  }
+  .fw-node .fw-icon{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;}
+  .fw-node .fw-icon svg{width:16px;height:16px;color:#fff;}
+  .fw-title{font-family:'Space Grotesk',sans-serif;font-size:13.5px;font-weight:700;color:var(--text-1);margin-bottom:6px;}
+  .fw-desc{font-size:11.8px;color:var(--text-3);line-height:1.5;}
+  .fw-arrow{display:flex;align-items:center;justify-content:center;color:var(--violet-soft);flex:0 0 20px;}
+  .fw-arrow svg{width:18px;height:18px;}
+  .fw-loop{margin-top:6px;position:relative;height:52px;}
+  .fw-loop svg{width:100%;height:100%;display:block;}
+  .fw-loop-label{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    font-family:'Space Mono',monospace;font-size:10.5px;color:var(--text-3);letter-spacing:0.04em;
+    background:var(--bg);padding:2px 12px;white-space:nowrap;
+  }
+
+  /* PILLAR / TOPIC CARDS */
+  .pillar-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:20px;}
+  .pillar-card{background:var(--panel);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 18px 40px -24px rgba(0,0,0,0.6);}
+  .pillar-thumb{height:80px;position:relative;display:flex;align-items:center;padding:16px;}
+  .pillar-thumb svg{width:24px;height:24px;color:#fff;opacity:0.95;}
+  .pillar-body{padding:16px 18px 18px;}
+  .p-title{font-family:'Space Grotesk',sans-serif;font-size:14.5px;font-weight:700;color:var(--text-1);margin-bottom:5px;}
+  .p-job{font-size:12px;color:var(--cyan);font-weight:600;margin-bottom:10px;}
+  .p-desc{font-size:12.8px;color:var(--text-2);margin-bottom:0;}
+
+  /* HOST-STYLE ROLE CARDS */
+  .host-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:18px;}
+  .host-card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px;box-shadow:0 18px 40px -24px rgba(0,0,0,0.6);}
+  .host-avatar{width:38px;height:38px;border-radius:10px;margin-bottom:12px;display:flex;align-items:center;justify-content:center;}
+  .host-avatar svg{width:18px;height:18px;color:#fff;}
+  .host-name{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:var(--text-1);margin-bottom:3px;}
+  .host-role{font-size:11.5px;color:var(--violet-soft);font-family:'Space Mono',monospace;margin-bottom:10px;}
+  .host-desc{font-size:12.8px;color:var(--text-2);}
+
+  /* TABLE */
+  table{width:100%;border-collapse:collapse;margin:18px 0 8px;}
+  th{font-family:'Space Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--cyan);text-align:left;padding:12px 16px;border-bottom:1px solid var(--border-strong);}
+  td{padding:14px 16px;border-bottom:1px solid var(--border);color:var(--text-2);font-size:13.6px;vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+  td.strong-cell{color:var(--text-1);font-weight:600;font-family:'Space Grotesk',sans-serif;}
+
+  /* CHIP LIST (subreddits) */
+  .chip-grid{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px;}
+  .chip{
+    font-family:'Space Mono',monospace;font-size:12.5px;color:var(--violet-soft);
+    background:var(--panel);border:1px solid var(--border-strong);padding:8px 14px;border-radius:9px;
+  }
+
+  /* METRICS */
+  .metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px;}
+  .metric-card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start;box-shadow:0 16px 34px -22px rgba(0,0,0,0.6);}
+  .metric-icon{width:34px;height:34px;border-radius:9px;background:var(--panel-raised);border:1px solid var(--border-strong);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .metric-icon svg{width:16px;height:16px;color:var(--cyan);}
+  .metric-title{font-size:13.5px;font-weight:700;color:var(--text-1);margin-bottom:4px;font-family:'Space Grotesk',sans-serif;}
+  .metric-desc{font-size:12.5px;color:var(--text-2);}
+  .metric-card.wide{grid-column:1 / -1;}
+
+  /* CHECKLIST */
+  .checklist{list-style:none;padding-left:0;margin-top:18px;}
+  .checklist li{display:flex;gap:14px;align-items:center;padding:13px 4px;border-bottom:1px solid var(--border);font-size:14.5px;color:var(--text-2);}
+  .checklist li:last-child{border-bottom:none;}
+  .chk-box{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--violet-soft);flex-shrink:0;}
+
+  footer{margin-top:70px;padding-top:28px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+  footer .f-left{font-size:12px;color:var(--text-3);font-family:'Space Mono',monospace;}
+  footer .f-right{display:flex;gap:8px;flex-wrap:wrap;}
+  .f-chip{font-family:'Space Mono',monospace;font-size:10.5px;color:var(--text-3);border:1px solid var(--border);padding:5px 10px;border-radius:100px;}
+  .f-chip.active{color:var(--cyan);border-color:var(--border-strong);}
+  .f-chip.done{color:var(--violet-soft);}
+
+  @media (max-width:720px){
+    .wrap{padding:0 20px 80px;}
+    .hero{margin:0 -20px 44px;padding:40px 20px 0;}
+    h1{font-size:27px;}
+    .pillar-grid,.host-grid,.metric-grid{grid-template-columns:1fr 1fr;}
+    .host-grid{grid-template-columns:1fr;}
+    .stat-strip{flex-wrap:wrap;}
+    .stat{flex:1 1 50%;border-right:none;border-bottom:1px solid var(--border);}
+    .fw-row{flex-direction:column;}
+    .fw-arrow{transform:rotate(90deg);height:20px;}
+  }
+  @media (max-width:520px){
+    .pillar-grid,.metric-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+<svg class="grain" width="100%" height="100%">
+  <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/></filter>
+  <rect width="100%" height="100%" filter="url(#noise)"/>
+</svg>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="hero-top">
+      <div class="brandmark">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="1" y="1" width="22" height="22" rx="6" fill="url(#gradmark)"/><path d="M9.5 8.5L15.5 12L9.5 15.5V8.5Z" fill="white"/><defs><linearGradient id="gradmark" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#8B5CF6"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs></svg>
+        <span>AIBRIDGE</span>
+      </div>
+      <div class="doc-index">Content Strategy · <b>Doc 02 / 05</b></div>
+    </div>
+
+    <div class="channel-row">
+      <div class="avatar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+      </div>
+      <div>
+        <h1>SEO, GEO &amp; Reddit Strategy</h1>
+        <p class="subtitle">One interconnected visibility system — search rankings, AI-answer citation, and community trust feeding each other instead of running as separate channels.</p>
+      </div>
+    </div>
+
+    <div class="stat-strip">
+      <div class="stat"><div class="stat-num">3</div><div class="stat-label">Channels, One System</div></div>
+      <div class="stat"><div class="stat-num">10</div><div class="stat-label">Target Subreddits</div></div>
+      <div class="stat"><div class="stat-num">3</div><div class="stat-label">Content Pillars</div></div>
+      <div class="stat"><div class="stat-num">0</div><div class="stat-label">Brand Accounts on Reddit</div></div>
+    </div>
+  </div>
+
+  <!-- 01 -->
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>Strategic Frame</h2></div>
+    <p class="lede">SEO gets you found when someone searches. GEO gets you cited when someone asks an AI instead. Reddit feeds both at once.</p>
+    <p>Traditional SEO wins rankings on Google. GEO wins <em>citation</em> inside ChatGPT, Perplexity, and Google's AI Overviews — a different game, since those engines synthesize answers from sources instead of ranking pages. Reddit sits at the center of both: it's a top-ranking result for almost any "is X legit" search, and it's the single most-cited source by AI answer engines right now, because LLMs treat real user threads as a proxy for genuine experience over branded content.</p>
+
+    <div class="flywheel">
+      <div class="fw-row">
+        <div class="fw-node">
+          <div class="fw-icon" style="background:var(--grad-1)"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+          <div class="fw-title">Reddit Threads</div>
+          <div class="fw-desc">Genuine participation + real Hustler journey posts</div>
+        </div>
+        <div class="fw-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+        <div class="fw-node">
+          <div class="fw-icon" style="background:var(--grad-2)"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/><path d="M8 12h8M12 8v8"/></svg></div>
+          <div class="fw-title">AI Engine Citation</div>
+          <div class="fw-desc">ChatGPT, Perplexity &amp; AI Overviews cite the thread</div>
+        </div>
+        <div class="fw-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+        <div class="fw-node">
+          <div class="fw-icon" style="background:var(--grad-3)"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></div>
+          <div class="fw-title">Organic Search Traffic</div>
+          <div class="fw-desc">Category rankings drive direct SEO traffic</div>
+        </div>
+        <div class="fw-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+        <div class="fw-node">
+          <div class="fw-icon" style="background:var(--grad-4)"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div>
+          <div class="fw-title">Blog &amp; Owned Content</div>
+          <div class="fw-desc">FAQ posts capture traffic, seed new Reddit answers</div>
+        </div>
+      </div>
+      <div class="fw-loop">
+        <svg viewBox="0 0 800 60" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="loopgrad" x1="0" y1="0" x2="800" y2="0">
+              <stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#8B5CF6"/>
+            </linearGradient>
+            <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+              <path d="M0,0 L8,4 L0,8 Z" fill="#8B5CF6"/>
+            </marker>
+          </defs>
+          <path d="M 770 8 C 770 45, 30 45, 30 8" fill="none" stroke="url(#loopgrad)" stroke-width="1.6" stroke-dasharray="4 5" marker-end="url(#arrowhead)"/>
+        </svg>
+        <div class="fw-loop-label">compounds continuously — none of these work as well alone</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>Content Pillars</h2></div>
+    <p>Shared across SEO, GEO, and the blog — every post is written once and does double duty across both systems.</p>
+    <div class="pillar-grid">
+      <div class="pillar-card">
+        <div class="pillar-thumb" style="background:var(--grad-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+        <div class="pillar-body">
+          <div class="p-title">Educational / How-To</div>
+          <div class="p-job">Early-stage research intent</div>
+          <p class="p-desc">"How to start an AI automation agency," "How to sell AI automation to local businesses."</p>
+        </div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-thumb" style="background:var(--grad-3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+        <div class="pillar-body">
+          <div class="p-title">Category / Buyer's Guide</div>
+          <div class="p-job">Close to deciding — no named comparisons</div>
+          <p class="p-desc">"How to evaluate an AI reseller program," "AI business opportunity red flags."</p>
+        </div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-thumb" style="background:var(--grad-2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="22" height="22" rx="6"/><path d="M9.5 8.5L15.5 12L9.5 15.5V8.5Z" fill="currentColor" stroke="none"/></svg></div>
+        <div class="pillar-body">
+          <div class="p-title">Branded / Direct</div>
+          <div class="p-job">Already knows AIBridge</div>
+          <p class="p-desc">"AIBridge review," "Is AIBridge legit," "Socrates assessment AIBridge."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>SEO Strategy</h2></div>
+    <h3>Blog Architecture (built from scratch)</h3>
+    <p>Since the blog is new, it gets a clean taxonomy from day one instead of retrofitting one later — organized by the same three pillars above, so category pages themselves become rankable, not just individual posts.</p>
+    <h3>Content Sourcing</h3>
+    <p>Every YouTube tutorial becomes a blog post — transcript-to-article, not a rewrite from scratch. Office Hours episodes convert naturally into FAQ-formatted posts (direct question → direct answer), which happens to be exactly the format GEO rewards most. One production pipeline, two channels.</p>
+    <h3>Technical Foundation</h3>
+    <ul>
+      <li>One URL per solution/category in the Hustler catalogue — individually indexable, not buried behind a single page</li>
+      <li>FAQ schema markup on every post — doubles as GEO fuel</li>
+      <li>Fast load times, mobile-first — most of this research happens on-phone</li>
+    </ul>
+    <h3>Off-Site</h3>
+    <p>Getting listed in AI business opportunity and franchise-adjacent roundups, guest content on marketing/entrepreneurship blogs — and every Reddit mention or directory citation functions as a trust signal here too, not just for GEO.</p>
+  </section>
+
+  <!-- 04 -->
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>GEO Strategy</h2></div>
+    <p class="lede">AI engines don't rank pages — they synthesize an answer and decide what to cite. Winning here means being easy to quote, not just easy to find.</p>
+    <div class="callout">
+      <div class="label">What Actually Gets Cited</div>
+      <p>Structured, fact-dense content written in the phrasing people actually use talking to ChatGPT — not keyword-stuffed SEO phrasing. Literal question-and-answer blocks. And most of all: independent, third-party corroboration. A Reddit thread from a real Hustler outweighs anything AIBridge says about itself.</p>
+    </div>
+    <h3>Where AI Engines Actually Pull From</h3>
+    <table>
+      <thead><tr><th>Source</th><th>Why It Matters</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Source" class="strong-cell">Reddit</td><td>Heaviest weight right now — treated as ground-truth user experience</td></tr>
+        <tr><td data-label="Source" class="strong-cell">YouTube transcripts</td><td>Already being generated by the channel content — zero extra effort</td></tr>
+        <tr><td data-label="Source" class="strong-cell">Quora</td><td>Same Q&amp;A structure AI engines favor, lower competition than Reddit</td></tr>
+        <tr><td data-label="Source" class="strong-cell">Review platforms</td><td>Trustpilot / G2 / Capterra — structured, verifiable, third-party</td></tr>
+        <tr><td data-label="Source" class="strong-cell">Roundup articles</td><td>"Best AI reseller programs" style posts get cited repeatedly once AIBridge earns a place in them</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 05 -->
+  <section>
+    <div class="sec-head"><span class="sec-num">05</span><h2>Directories &amp; Listings</h2></div>
+    <p>Every listing does double duty — a backlink for SEO, and a third-party mention for GEO corroboration. Prioritized by how close they sit to the actual ICP.</p>
+    <table>
+      <thead><tr><th>Category</th><th>Examples</th><th>Primary Value</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Category" class="strong-cell">AI Tool &amp; SaaS Directories</td><td>Product Hunt, Futurepedia, There's An AI For That</td><td>Discovery + backlink authority</td></tr>
+        <tr><td data-label="Category" class="strong-cell">GHL &amp; Agency Ecosystem</td><td>GoHighLevel Marketplace, SaaS reseller / white-label directories</td><td>Reaches the exact Hustler ICP directly</td></tr>
+        <tr><td data-label="Category" class="strong-cell">Business Opportunity Listings</td><td>AI business opportunity roundups, side-hustle directories</td><td>Reaches Founder-track researchers</td></tr>
+        <tr><td data-label="Category" class="strong-cell">Trust &amp; Review Platforms</td><td>Trustpilot, G2, Capterra</td><td>GEO third-party corroboration once real reviews exist</td></tr>
+        <tr><td data-label="Category" class="strong-cell">Builder / Community Directories</td><td>Indie Hackers, Starter Story</td><td>Reaches Hustler-type audience — also heavily cited by AI engines</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 06 -->
+  <section>
+    <div class="sec-head"><span class="sec-num">06</span><h2>Reddit Strategy</h2></div>
+    <p>Reddit punishes brand accounts hard — removed threads, shadowbans. Every motion here runs through real people, not a company account.</p>
+    <div class="host-grid">
+      <div class="host-card">
+        <div class="host-avatar" style="background:var(--grad-2)"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-3.6 3-6 7-6s7 2.4 7 6"/></svg></div>
+        <div class="host-name">Jade</div>
+        <div class="host-role">DAY-TO-DAY OWNER</div>
+        <div class="host-desc">Real personal account. Builds karma/credibility first. Monitors relevant threads, coordinates AMAs and journey posts.</div>
+      </div>
+      <div class="host-card">
+        <div class="host-avatar" style="background:var(--grad-1)"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M14.5 14.7c2.9.3 5.5 2.4 5.5 5.3"/></svg></div>
+        <div class="host-name">Avi + Kamal</div>
+        <div class="host-role">AMAs ONLY</div>
+        <div class="host-desc">Live, in-thread — never ghostwritten. Kamal's Apple background is the hook. Jade preps, they post.</div>
+      </div>
+      <div class="host-card">
+        <div class="host-avatar" style="background:var(--grad-6)"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z"/></svg></div>
+        <div class="host-name">Real Hustlers</div>
+        <div class="host-role">JOURNEY POSTS</div>
+        <div class="host-desc">Posted from their own accounts once the founding cohort has real outcomes. Jade coordinates, doesn't write.</div>
+      </div>
+    </div>
+
+    <h3>Target Subreddits</h3>
+    <div class="chip-grid">
+      <span class="chip">r/Entrepreneur</span>
+      <span class="chip">r/AI_Agents</span>
+      <span class="chip">r/automation</span>
+      <span class="chip">r/gohighlevel</span>
+      <span class="chip">r/sweatystartup</span>
+      <span class="chip">r/juststart</span>
+      <span class="chip">r/SideProject</span>
+      <span class="chip">r/smallbusiness</span>
+      <span class="chip">r/agency</span>
+      <span class="chip">r/freelance</span>
+    </div>
+
+    <h3>Content Motions</h3>
+    <div class="pillar-grid">
+      <div class="pillar-card">
+        <div class="pillar-thumb" style="background:var(--grad-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+        <div class="pillar-body">
+          <div class="p-title">Value-First Participation</div>
+          <div class="p-job">3–5 genuine threads/week, no AIBridge mention, month one</div>
+          <p class="p-desc">Building account credibility before it's ever spent on a mention.</p>
+        </div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-thumb" style="background:var(--grad-6)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z"/></svg></div>
+        <div class="pillar-body">
+          <div class="p-title">Seeded Journey Posts</div>
+          <div class="p-job">Once real Hustlers exist</div>
+          <p class="p-desc">Same Hustler Journey pillar as YouTube, posted natively by the Hustler.</p>
+        </div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-thumb" style="background:var(--grad-4)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 10a3 3 0 116 0c0 2-3 2-3 5M12 17.5v.01"/></svg></div>
+        <div class="pillar-body">
+          <div class="p-title">Founder AMAs</div>
+          <div class="p-job">"20 years at Apple, now building AI infra" hook</div>
+          <p class="p-desc">Kamal live, scheduled and promoted by Jade, separate from any pitch.</p>
+        </div>
+      </div>
+    </div>
+    <p style="margin-top:18px;">Every subreddit has different self-promo tolerance — some allow it in moderation, some ban it outright. Each target subreddit needs its rules checked before Jade posts anything, not a blanket approach.</p>
+  </section>
+
+  <!-- 07 -->
+  <section>
+    <div class="sec-head"><span class="sec-num">07</span><h2>What We're Actually Watching</h2></div>
+    <div class="metric-grid">
+      <div class="metric-card">
+        <div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 20V10M12 20V4M7 20v-6"/></svg></div>
+        <div><div class="metric-title">Organic Search Traffic</div><div class="metric-desc">Growth by pillar, month over month.</div></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></div>
+        <div><div class="metric-title">Keyword Rankings</div><div class="metric-desc">Position tracking on core pillar terms.</div></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/><path d="M8 12h8M12 8v8"/></svg></div>
+        <div><div class="metric-title">AI Citation Frequency</div><div class="metric-desc">Manual prompt checks — is AIBridge showing up in AI answers.</div></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+        <div><div class="metric-title">Reddit Account Health</div><div class="metric-desc">Karma growth, comment survival rate, zero removals.</div></div>
+      </div>
+      <div class="metric-card wide">
+        <div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <div><div class="metric-title">Blog / Reddit / Directory → Socrates Assessment Conversion (UTM-tracked)</div><div class="metric-desc">The metric that actually matters — same north star as the YouTube plan, tracked across every source here.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 -->
+  <section>
+    <div class="sec-head"><span class="sec-num">08</span><h2>Launch Checklist</h2></div>
+    <ul class="checklist">
+      <li><span class="chk-box"></span>Stand up the blog on app.aibridge.one with pillar-based taxonomy</li>
+      <li><span class="chk-box"></span>Build FAQ schema markup template, apply to every post</li>
+      <li><span class="chk-box"></span>Set up transcript-to-blog repurposing workflow from YouTube content</li>
+      <li><span class="chk-box"></span>Jade creates Reddit account(s), begins value-first participation — zero mentions, month one</li>
+      <li><span class="chk-box"></span>Build a per-subreddit rule-compliance sheet before any posting begins</li>
+      <li><span class="chk-box"></span>Identify and submit to first wave of directories — AI tool + GHL ecosystem first</li>
+      <li><span class="chk-box"></span>Schedule Kamal's first AMA once Reddit accounts have baseline credibility</li>
+      <li><span class="chk-box"></span>Set up UTM tracking across blog, Reddit, and directory referral links</li>
+    </ul>
+  </section>
+
+  <footer>
+    <div class="f-left">AIBRIDGE // CONTENT STRATEGY SERIES</div>
+    <div class="f-right">
+      <span class="f-chip done">01 YouTube</span>
+      <span class="f-chip active">02 SEO, GEO &amp; Reddit</span>
+      <span class="f-chip">03 Instagram</span>
+      <span class="f-chip">04 LinkedIn</span>
+      <span class="f-chip">05 Influencer Collabs</span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
